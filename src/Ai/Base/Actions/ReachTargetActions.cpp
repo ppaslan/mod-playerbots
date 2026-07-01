@@ -26,6 +26,15 @@ bool ReachTargetAction::isUseful()
         return false;
     }
     Unit* target = GetTarget();
+
+    if (sPlayerbotAIConfig.instanceNoChaseFleeing && target && botAI->IsMelee(bot) && bot->GetMap() &&
+        bot->GetMap()->IsDungeon() &&
+        target->GetMotionMaster()->GetCurrentMovementGeneratorType() == FLEEING_MOTION_TYPE &&
+        !bot->IsWithinMeleeRange(target))
+    {
+        return false;
+    }
+
     // float dis = distance + CONTACT_DISTANCE;
     return target &&
            !bot->IsWithinCombatRange(target, distance);  // ServerFacade::instance().IsDistanceGreaterThan(AI_VALUE2(float,

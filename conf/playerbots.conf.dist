@@ -507,6 +507,18 @@ AiPlayerbot.MissingBuffReagentMessageCooldown = 300
 # Bots can flee from enemies
 AiPlayerbot.FleeingEnabled = 1
 
+# In dungeons/raids, melee bots don't chase a mob that is fleeing (low-health "run for help")
+# once it leaves melee range -- they hold position and let ranged/CC handle it, instead of
+# chasing it into additional packs. Open-world behavior is unaffected. 1 = enabled, 0 = disabled.
+# Default: 0
+AiPlayerbot.InstanceNoChaseFleeing = 0
+
+# In dungeons/raids, ranged bots focus-fire a mob that is fleeing (low-health "run for help") to
+# finish it before it escapes or pulls another pack. Ignored during boss fights (ranged stay on
+# the boss). Open-world behavior is unaffected. 1 = enabled, 0 = disabled.
+# Default: 0
+AiPlayerbot.InstanceFocusFleeingTargets = 0
+
 #
 #
 ####################################################################################################

@@ -117,6 +117,21 @@ bool FindTargetStrategy::IsHighPriority(Unit* attacker)
             return true;
         }
     }
+
+    if (sPlayerbotAIConfig.instanceFocusFleeingTargets && botAI->IsRanged(botAI->GetBot()) &&
+        attacker->GetMotionMaster()->GetCurrentMovementGeneratorType() == FLEEING_MOTION_TYPE)
+    {
+        Map* map = botAI->GetBot()->GetMap();
+        if (map && map->IsDungeon())
+        {
+            Unit* current = botAI->GetAiObjectContext()->GetValue<Unit*>("current target")->Get();
+            Creature* currentCreature = current ? current->ToCreature() : nullptr;
+            bool onBoss = currentCreature && (currentCreature->IsDungeonBoss() || currentCreature->isWorldBoss());
+            if (!onBoss)
+                return true;
+        }
+    }
+
     return false;
 }
 

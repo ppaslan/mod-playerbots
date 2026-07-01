@@ -385,6 +385,8 @@ bool PlayerbotAIConfig::Initialize()
     logInGroupOnly = sConfigMgr->GetOption<bool>("AiPlayerbot.LogInGroupOnly", true);
     logValuesPerTick = sConfigMgr->GetOption<bool>("AiPlayerbot.LogValuesPerTick", false);
     fleeingEnabled = sConfigMgr->GetOption<bool>("AiPlayerbot.FleeingEnabled", true);
+    instanceNoChaseFleeing = sConfigMgr->GetOption<bool>("AiPlayerbot.InstanceNoChaseFleeing", false);
+    instanceFocusFleeingTargets = sConfigMgr->GetOption<bool>("AiPlayerbot.InstanceFocusFleeingTargets", false);
     summonAtInnkeepersEnabled = sConfigMgr->GetOption<bool>("AiPlayerbot.SummonAtInnkeepersEnabled", true);
     randomBotMinLevel = sConfigMgr->GetOption<int32>("AiPlayerbot.RandomBotMinLevel", 1);
     randomBotMaxLevel = sConfigMgr->GetOption<int32>("AiPlayerbot.RandomBotMaxLevel", 80);
